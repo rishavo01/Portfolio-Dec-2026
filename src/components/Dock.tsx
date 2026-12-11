@@ -163,7 +163,7 @@ function DockIconButton({
 
   return (
     <div className="relative flex flex-col items-center">
-      {/* Authentic bychudy.com dark frosted tooltip above hovered dock icon */}
+      {/* Dark frosted tooltip above hovered dock icon */}
       {hovered && !isVertical && (
         <div
           role="tooltip"

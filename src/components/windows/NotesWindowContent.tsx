@@ -25,7 +25,7 @@ export default function NotesWindowContent({
 
   return (
     <div className="flex h-full flex-col sm:flex-row bg-white text-[13px] text-[#1d1d1f]">
-      {/* Authentic bychudy.com Apple Notes sidebar */}
+      {/* Notes split-pane sidebar */}
       <aside
         aria-label="Notes sections"
         className="flex sm:w-[156px] shrink-0 flex-row sm:flex-col overflow-x-auto sm:overflow-y-auto border-b sm:border-b-0 sm:border-r border-black/[0.09] bg-[#f1f1ef] px-[8px] py-[8px] sm:py-[12px] gap-[3px]"
@@ -96,7 +96,7 @@ export default function NotesWindowContent({
           </div>
         )}
 
-        {/* Exact bychudy.com Apple Notes golden-yellow checklist */}
+        {/* Golden-yellow checklist items */}
         <ul className="space-y-[6px]">
           {current.items.map((entry, idx) => (
             <li key={idx} className="flex items-start gap-[8px] leading-[1.4]">

@@ -14,7 +14,7 @@ export default function GalleryWindowContent({ mode }: GalleryWindowContentProps
 
   return (
     <div className="macos-scroll selectable-text h-full overflow-y-auto bg-[#ececeb] px-[14px] py-[12px] text-[13px] text-[#1d1d1f]">
-      {/* Exact bychudy.com Gallery / Bin of ideas header */}
+      {/* Gallery / Bin of ideas inspector header */}
       <div className="flex items-center gap-[10px] pb-[10px]">
         <div className="h-[42px] w-[42px] shrink-0">
           <DockIconSvg id={isBin ? 'dock-trash' : 'dock-gallery'} />

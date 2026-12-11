@@ -188,7 +188,7 @@ export function DesktopIcon({
         isDragging ? 'cursor-grabbing' : 'cursor-pointer'
       }`}
     >
-      {/* Thumbnail container matching bychudy.com hover expansion + macOS Finder blue selection border */}
+      {/* Thumbnail container with hover expansion and macOS Finder selection highlight */}
       <div
         className="flex items-center justify-center transition-all duration-150 ease-out"
         style={{
@@ -231,7 +231,7 @@ export function DesktopIcon({
         </div>
       </div>
 
-      {/* Exact bychudy.com bold uppercase white label with macOS Finder blue highlight when selected */}
+      {/* Bold uppercase white label with macOS Finder blue highlight when selected */}
       <div
         className="mt-[7px] flex items-center justify-center max-w-[132px]"
       >

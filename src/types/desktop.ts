@@ -39,7 +39,7 @@ export interface DesktopItem {
   notesTab?: NotesTabId;
   thumbnail: string;
   shape: ThumbnailShape;
-  /** Percentage positions (0..100) matching bychudy.com's scattered percentage layout */
+  /** Percentage positions (0..100) for scattered desktop layout */
   desktopPos: { x: number; y: number };
   tabletPos: { x: number; y: number };
   mobilePos: { x: number; y: number };

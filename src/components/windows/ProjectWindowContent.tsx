@@ -15,7 +15,7 @@ export default function ProjectWindowContent({ itemId }: ProjectWindowContentPro
 
   return (
     <div className="macos-scroll selectable-text h-full overflow-y-auto bg-[#ececeb] px-[14px] py-[12px] text-[13px] text-[#1d1d1f]">
-      {/* Header row matching bychudy.com Get Info window */}
+      {/* Inspector header row */}
       <div className="flex items-center gap-[12px] pb-[10px]">
         <div
           className="shrink-0 overflow-hidden rounded-[3px] bg-black/5 shadow-sm"
@@ -43,7 +43,7 @@ export default function ProjectWindowContent({ itemId }: ProjectWindowContentPro
       {/* Crisp divider */}
       <div className="mb-[10px] h-[1px] w-full bg-black/[0.09]" />
 
-      {/* Pure white description card matching bychudy.com */}
+      {/* Crisp white description card */}
       <div className="mb-[12px] rounded-[2px] bg-white px-[12px] py-[10px] leading-[1.48] text-[#5c5c60] shadow-[0_0_0_0.5px_rgba(0,0,0,0.06)]">
         {item.description.map((paragraph, i) => (
           <p key={i} className={i > 0 ? 'mt-[8px]' : ''}>
