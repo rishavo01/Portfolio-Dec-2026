@@ -13,15 +13,15 @@ export const PROFILE = {
   role: 'Software Developer, Founder & Builder',
   location: 'Kathmandu, Nepal',
   tagline: 'Software. Startups. Building things that matter.',
-  email: 'hello@rishavsingh.dev',
+  email: 'contact@rishavsingh.com.np',
   handle: 'rishavsingh',
   wallpaper: '/images/bg-portfolio.webp',
   socials: {
-    github: 'https://github.com/your-username',
-    linkedin: 'https://linkedin.com/in/your-username',
+    github: 'https://github.com/rishavo01',
+    linkedin: 'https://www.linkedin.com/in/rishav-singh-521538369/',
     instagram: 'https://instagram.com/your-username',
-    x: 'https://x.com/your-username',
-    mail: 'mailto:hello@rishavsingh.dev',
+    x: 'https://x.com/Rishav60999',
+    mail: 'mailto:contact@rishavsingh.com.np',
   },
 };
 

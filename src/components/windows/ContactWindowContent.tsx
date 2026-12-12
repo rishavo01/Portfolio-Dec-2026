@@ -17,10 +17,10 @@ export default function ContactWindowContent() {
   };
 
   const links = [
-    { label: 'GitHub', value: 'github.com/your-username', href: PROFILE.socials.github },
-    { label: 'LinkedIn', value: 'linkedin.com/in/your-username', href: PROFILE.socials.linkedin },
+    { label: 'GitHub', value: 'github.com/rishavo01', href: PROFILE.socials.github },
+    { label: 'LinkedIn', value: 'linkedin.com/in/rishav-singh-521538369', href: PROFILE.socials.linkedin },
+    { label: 'X / Twitter', value: '@Rishav60999', href: PROFILE.socials.x },
     { label: 'Instagram', value: '@your-username', href: PROFILE.socials.instagram },
-    { label: 'X / Twitter', value: '@your-username', href: PROFILE.socials.x },
   ];
 
   return (
@@ -40,8 +40,7 @@ export default function ContactWindowContent() {
       <div className="mb-[10px] h-[1px] w-full bg-black/[0.09]" />
 
       <div className="mb-[12px] rounded-[2px] bg-white px-[12px] py-[10px] text-[#48484a] leading-[1.5]">
-        Open to software engineering, startup collaborations, and interactive web builds. Replace these placeholder handles in{' '}
-        <code className="rounded bg-black/[0.06] px-1 py-0.5 text-[11.5px]">src/data/desktopData.ts</code>.
+        Open to software engineering, startup collaborations, and interactive web builds. Reach out directly via email or any of the channels below.
       </div>
 
       {/* Direct email bar */}
