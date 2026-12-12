@@ -40,6 +40,13 @@ export default function App() {
     }
   }, []);
 
+  const visibleDesktopItems = DESKTOP_ITEMS.filter((item) => {
+    const vis = item.desktopVisibility ?? 'all';
+    if (viewportMode === 'desktop') return true;
+    if (viewportMode === 'tablet') return vis === 'all' || vis === 'desktop-tablet';
+    return vis === 'all';
+  });
+
   // Boot trigger + URL deep-link resolution
   useEffect(() => {
     setBooted(true);
@@ -213,7 +220,7 @@ export default function App() {
           Rishav Singh — Software Developer, Founder &amp; Builder Portfolio
         </h1>
 
-        {DESKTOP_ITEMS.map((item) => (
+        {visibleDesktopItems.map((item) => (
           <DesktopIcon
             key={item.id}
             item={item}

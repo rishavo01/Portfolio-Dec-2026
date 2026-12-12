@@ -8,11 +8,32 @@ export type WindowKind =
   | 'bin'
   | 'finder'
   | 'contact'
-  | 'alert';
+  | 'alert'
+  | 'flight-deck'
+  | 'vision-2030'
+  | 'personal-notes'
+  | 'engineering-lab'
+  | 'system-design'
+  | 'tech-stack'
+  | 'experiments'
+  | 'research'
+  | 'founder-log'
+  | 'experience'
+  | 'beyond-code'
+  | 'education';
 
 export type ThumbnailShape = 'square' | 'landscape' | 'portrait';
 
 export type NotesTabId = 'about' | 'resume' | 'achievements' | 'certificates' | 'interests';
+
+export type FinderCategory =
+  | 'all'
+  | 'projects'
+  | 'engineering'
+  | 'founder'
+  | 'personal';
+
+export type DesktopVisibility = 'all' | 'desktop-tablet' | 'desktop-only';
 
 export interface ProjectLink {
   label: string;
@@ -35,10 +56,18 @@ export interface DesktopItem {
   category: string;
   year: string;
   windowKind: WindowKind;
+  /** Category grouping inside Finder */
+  finderCategory?: Exclude<FinderCategory, 'all'>;
+  /** Controls visibility on smaller viewports where Finder organizes overflow icons */
+  desktopVisibility?: DesktopVisibility;
   /** Optional initial Notes tab when windowKind === 'notes' */
   notesTab?: NotesTabId;
   thumbnail: string;
+  /** Optional fallback image URL (e.g. original JPG when WebP is primary) */
+  fallbackThumbnail?: string;
   shape: ThumbnailShape;
+  /** Exact source aspect ratio (width / height) to preserve original proportions */
+  aspectRatio?: number;
   /** Percentage positions (0..100) for scattered desktop layout */
   desktopPos: { x: number; y: number };
   tabletPos: { x: number; y: number };

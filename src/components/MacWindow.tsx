@@ -27,7 +27,11 @@ export function MacWindow({
   const [controlsHovered, setControlsHovered] = useState(false);
 
   const isMobile = viewportMode === 'mobile';
-  const isDark = win.kind === 'terminal' || win.kind === 'alert';
+  const isDark =
+    win.kind === 'terminal' ||
+    win.kind === 'alert' ||
+    win.kind === 'flight-deck' ||
+    win.kind === 'engineering-lab';
   const isAlert = win.kind === 'alert';
 
   const dragStateRef = useRef<{
@@ -98,7 +102,13 @@ export function MacWindow({
   const onResizePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const r = resizeStateRef.current;
     if (!r || r.pointerId !== e.pointerId) return;
-    const minW = win.kind === 'notes' ? 420 : 340;
+    const minW =
+      win.kind === 'notes' ||
+      win.kind === 'personal-notes' ||
+      win.kind === 'experiments' ||
+      win.kind === 'system-design'
+        ? 440
+        : 340;
     const minH = 260;
     const maxW = window.innerWidth - win.rect.x - 12;
     const maxH = window.innerHeight - win.rect.y - 16;

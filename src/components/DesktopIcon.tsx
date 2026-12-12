@@ -8,10 +8,22 @@ interface DesktopIconProps {
   registerIconEl: (id: string, el: HTMLElement | null) => void;
 }
 
-function getThumbDimensions(shape: DesktopItem['shape'], mode: ViewportMode) {
+function getThumbDimensions(
+  shape: DesktopItem['shape'],
+  mode: ViewportMode,
+  aspectRatio?: number
+) {
   const isCompact = mode === 'mobile';
   const isTablet = mode === 'tablet';
-  const baseH = isCompact ? 50 : isTablet ? 54 : 60;
+  const baseH = isCompact ? 48 : isTablet ? 52 : 56;
+
+  if (aspectRatio && Number.isFinite(aspectRatio) && aspectRatio > 0) {
+    if (aspectRatio < 0.92) {
+      const h = Math.round(baseH * 1.06);
+      return { width: Math.round(h * aspectRatio), height: h };
+    }
+    return { width: Math.round(baseH * aspectRatio), height: baseH };
+  }
 
   switch (shape) {
     case 'landscape':
@@ -64,7 +76,7 @@ export function DesktopIcon({
   const dx = viewportMode === 'mobile' ? 0 : (liveOffset?.dx ?? iconOffset?.dx ?? 0);
   const dy = viewportMode === 'mobile' ? 0 : (liveOffset?.dy ?? iconOffset?.dy ?? 0);
 
-  const dims = getThumbDimensions(item.shape, viewportMode);
+  const dims = getThumbDimensions(item.shape, viewportMode, item.aspectRatio);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button === 2) return;
@@ -226,6 +238,12 @@ export function DesktopIcon({
             draggable={false}
             loading="eager"
             decoding="async"
+            onError={(e) => {
+              if (item.fallbackThumbnail && e.currentTarget.dataset.fallbackApplied !== '1') {
+                e.currentTarget.dataset.fallbackApplied = '1';
+                e.currentTarget.src = item.fallbackThumbnail;
+              }
+            }}
             className="block h-full w-full object-cover object-center pointer-events-none"
           />
         </div>

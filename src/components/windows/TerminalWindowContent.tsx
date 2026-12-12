@@ -11,6 +11,7 @@ interface TerminalEntry {
 const KNOWN_COMMANDS = [
   'help',
   'about',
+  'apps',
   'projects',
   'skills',
   'experience',
@@ -79,7 +80,8 @@ export default function TerminalWindowContent() {
           { text: '  whoami           Print identity & tagline' },
           { text: '  about            Short bio & focus areas' },
           { text: '  projects         List portfolio projects' },
-          { text: '  open <id>        Open a project window (e.g. "open meropharma")' },
+          { text: '  apps             List all desktop applications' },
+          { text: '  open <id>        Open any app or project (e.g. "open system-design")' },
           { text: '  skills           Display core technical stack' },
           { text: '  experience       Show experience timeline' },
           { text: '  contact          Show email & social channels' },
@@ -102,6 +104,16 @@ export default function TerminalWindowContent() {
           { text: `Tagline: ${PROFILE.tagline}`, tone: 'muted' },
         ];
         break;
+
+      case 'apps': {
+        lines = [
+          { text: `Desktop Applications (${DESKTOP_ITEMS.length}) — run "open <id>":`, tone: 'accent' },
+          ...DESKTOP_ITEMS.map((item) => ({
+            text: `  ${item.id.padEnd(18, ' ')} ${item.title} — ${item.subtitle}`,
+          })),
+        ];
+        break;
+      }
 
       case 'projects': {
         const projectItems = DESKTOP_ITEMS.filter((i) => i.windowKind === 'project');
@@ -132,7 +144,7 @@ export default function TerminalWindowContent() {
 
       case 'experience':
         lines = [
-          { text: 'Experience (Placeholder — editable in desktopData.ts):', tone: 'accent' },
+          { text: 'Experience & Education (run "open experience" or "open education" for full view):', tone: 'accent' },
           ...(NOTES_DATA.resume.sections ?? []).map((sec) => ({
             text: `  [${sec.period}] ${sec.title}`,
           })),

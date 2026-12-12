@@ -21,9 +21,18 @@ export function Dock({ viewportMode }: DockProps) {
 
   const isVertical = viewportMode === 'mobile';
 
-  // Minimized project windows appear dynamically in the dock before Trash so users can restore them
+  // Minimized desktop app/project windows appear dynamically in the dock before Trash so users can restore them
+  const dockNativeKinds = new Set([
+    'notes',
+    'terminal',
+    'gallery',
+    'bin',
+    'finder',
+    'contact',
+    'alert',
+  ]);
   const minimizedProjectWindows = windows.filter(
-    (w) => w.kind === 'project' && w.isMinimized
+    (w) => !dockNativeKinds.has(w.kind) && w.isMinimized
   );
 
   const isDockItemActive = (item: DockItemDef): boolean => {

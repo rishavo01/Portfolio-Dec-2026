@@ -52,9 +52,15 @@ function computeDefaultRect(
   let width = Math.round(Math.min(Math.max(vw * 0.42, 460), 660));
   let height = Math.round(Math.min(Math.max(vh * 0.62, 420), 600));
 
-  if (kind === 'notes') {
-    width = Math.round(Math.min(Math.max(vw * 0.44, 520), 680));
-    height = Math.round(Math.min(Math.max(vh * 0.62, 440), 580));
+  if (kind === 'notes' || kind === 'personal-notes' || kind === 'experiments') {
+    width = Math.round(Math.min(Math.max(vw * 0.48, 560), 720));
+    height = Math.round(Math.min(Math.max(vh * 0.64, 450), 600));
+  } else if (kind === 'system-design' || kind === 'flight-deck' || kind === 'engineering-lab') {
+    width = Math.round(Math.min(Math.max(vw * 0.50, 580), 740));
+    height = Math.round(Math.min(Math.max(vh * 0.66, 460), 620));
+  } else if (kind === 'finder') {
+    width = Math.round(Math.min(Math.max(vw * 0.48, 540), 700));
+    height = Math.round(Math.min(Math.max(vh * 0.64, 450), 600));
   } else if (kind === 'terminal') {
     width = Math.round(Math.min(Math.max(vw * 0.44, 500), 640));
     height = Math.round(Math.min(Math.max(vh * 0.52, 360), 460));
@@ -93,11 +99,35 @@ function getWindowTitle(kind: WindowKind, itemTitle?: string): string {
     case 'bin':
       return 'Information about: Bin of ideas';
     case 'finder':
-      return 'Finder — Projects';
+      return 'Finder — Applications & Projects';
     case 'contact':
       return 'Information about: Contact';
     case 'alert':
       return 'System Alert';
+    case 'flight-deck':
+      return 'Flight Deck — Aviation Log';
+    case 'vision-2030':
+      return 'Vision 2030';
+    case 'personal-notes':
+      return 'Personal Notes';
+    case 'engineering-lab':
+      return 'Engineering Lab';
+    case 'system-design':
+      return 'System Design — Architecture';
+    case 'tech-stack':
+      return 'Tech Stack';
+    case 'experiments':
+      return 'Experiments';
+    case 'research':
+      return 'Research';
+    case 'founder-log':
+      return 'Founder Log';
+    case 'experience':
+      return 'Experience';
+    case 'beyond-code':
+      return 'Beyond Code';
+    case 'education':
+      return 'Education';
     case 'project':
     default:
       return `Information about: ${itemTitle ?? 'Project'}`;
@@ -198,12 +228,12 @@ export const useDesktopStore = create<DesktopStore>((set, get) => ({
     const newWin: OpenWindowState = {
       id: item.id,
       itemId: item.id,
-      kind: 'project',
-      title: getWindowTitle('project', item.title),
+      kind: item.windowKind,
+      title: getWindowTitle(item.windowKind, item.title),
       zIndex: nextZ,
       isMinimized: false,
       isMaximized: false,
-      rect: computeDefaultRect('project', windows.length, item.defaultWindowPos),
+      rect: computeDefaultRect(item.windowKind, windows.length, item.defaultWindowPos),
     };
 
     const updated = [...windows, newWin];

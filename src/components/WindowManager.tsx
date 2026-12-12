@@ -12,6 +12,19 @@ const FinderWindowContent = lazy(() => import('./windows/FinderWindowContent'));
 const ContactWindowContent = lazy(() => import('./windows/ContactWindowContent'));
 const AlertWindowContent = lazy(() => import('./windows/AlertWindowContent'));
 
+const FlightDeckWindow = lazy(() => import('./windows/FlightDeckWindow'));
+const Vision2030Window = lazy(() => import('./windows/Vision2030Window'));
+const PersonalNotesWindow = lazy(() => import('./windows/PersonalNotesWindow'));
+const EngineeringLabWindow = lazy(() => import('./windows/EngineeringLabWindow'));
+const SystemDesignWindow = lazy(() => import('./windows/SystemDesignWindow'));
+const TechStackWindow = lazy(() => import('./windows/TechStackWindow'));
+const ExperimentsWindow = lazy(() => import('./windows/ExperimentsWindow'));
+const ResearchWindow = lazy(() => import('./windows/ResearchWindow'));
+const FounderLogWindow = lazy(() => import('./windows/FounderLogWindow'));
+const ExperienceWindow = lazy(() => import('./windows/ExperienceWindow'));
+const BeyondCodeWindow = lazy(() => import('./windows/BeyondCodeWindow'));
+const EducationWindow = lazy(() => import('./windows/EducationWindow'));
+
 interface WindowManagerProps {
   viewportMode: ViewportMode;
 }
@@ -71,6 +84,30 @@ function WindowBody({ win }: { win: OpenWindowState }) {
       return <ContactWindowContent />;
     case 'alert':
       return <AlertWindowContent windowId={win.id} />;
+    case 'flight-deck':
+      return <FlightDeckWindow />;
+    case 'vision-2030':
+      return <Vision2030Window />;
+    case 'personal-notes':
+      return <PersonalNotesWindow />;
+    case 'engineering-lab':
+      return <EngineeringLabWindow />;
+    case 'system-design':
+      return <SystemDesignWindow />;
+    case 'tech-stack':
+      return <TechStackWindow />;
+    case 'experiments':
+      return <ExperimentsWindow />;
+    case 'research':
+      return <ResearchWindow />;
+    case 'founder-log':
+      return <FounderLogWindow />;
+    case 'experience':
+      return <ExperienceWindow />;
+    case 'beyond-code':
+      return <BeyondCodeWindow />;
+    case 'education':
+      return <EducationWindow />;
     default:
       return null;
   }
