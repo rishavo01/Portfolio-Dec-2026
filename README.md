@@ -106,14 +106,18 @@ Edit [`src/data/desktopData.ts`](src/data/desktopData.ts):
 
 ### 3. Update Site Metadata
 
-Update `<title>`, meta descriptions, Open Graph tags, and favicon inside [`index.html`](index.html) and [`public/favicon.svg`](public/favicon.svg).
+Update `<title>`, meta descriptions, Open Graph tags, and favicon assets inside [`index.html`](index.html) and `public/` (`favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `favicon-48x48.png`, `apple-touch-icon.png`).
 
 ### Project Structure
 
 ```text
 ├── index.html
 ├── public/
-│   ├── favicon.svg
+│   ├── favicon.ico             # Multi-size favicon (16/32/48)
+│   ├── favicon-16x16.png
+│   ├── favicon-32x32.png
+│   ├── favicon-48x48.png
+│   ├── apple-touch-icon.png    # 180×180 iOS / Safari touch icon
 │   ├── assets/                 # Project cover thumbnails & previews (WebP)
 │   └── images/
 │       ├── bg-portfolio.webp   # Main desktop wallpaper
