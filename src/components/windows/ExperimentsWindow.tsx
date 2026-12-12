@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ExternalLink, FlaskConical } from 'lucide-react';
-import { EXPERIMENTS_DATA } from '../../data/appsData';
+import { EXPERIMENTS_DATA, EXPERIMENTS_EXPLORATION_NOTE } from '../../data/appsData';
 import { PROFILE } from '../../data/desktopData';
 
 export default function ExperimentsWindow() {
@@ -91,7 +91,11 @@ export default function ExperimentsWindow() {
         {active.widget === 'projectile' && <ProjectileMiniWidget />}
         {active.widget === 'complex' && <ComplexMiniWidget />}
 
-        <div className="mt-[16px] border-t border-black/[0.08] pt-[10px] flex items-center justify-between gap-2 text-[11.5px] text-[#6e6e73]">
+        <div className="mt-[16px] rounded-[3px] border border-black/[0.08] bg-[#f7f7f5] px-[11px] py-[8px] text-[11.5px] leading-[1.5] text-[#55555a]">
+          {EXPERIMENTS_EXPLORATION_NOTE}
+        </div>
+
+        <div className="mt-[12px] border-t border-black/[0.08] pt-[10px] flex items-center justify-between gap-2 text-[11.5px] text-[#6e6e73]">
           <span>Verified profile for published repositories:</span>
           <a
             href={PROFILE.socials.github}

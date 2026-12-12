@@ -11,6 +11,9 @@ const GalleryWindowContent = lazy(() => import('./windows/GalleryWindowContent')
 const FinderWindowContent = lazy(() => import('./windows/FinderWindowContent'));
 const ContactWindowContent = lazy(() => import('./windows/ContactWindowContent'));
 const AlertWindowContent = lazy(() => import('./windows/AlertWindowContent'));
+const GitHubWindow = lazy(() => import('./windows/GitHubWindow'));
+const AchievementsWindow = lazy(() => import('./windows/AchievementsWindow'));
+const ResumeWindow = lazy(() => import('./windows/ResumeWindow'));
 
 const FlightDeckWindow = lazy(() => import('./windows/FlightDeckWindow'));
 const Vision2030Window = lazy(() => import('./windows/Vision2030Window'));
@@ -43,23 +46,22 @@ export function WindowManager({ viewportMode }: WindowManagerProps) {
     >
       <AnimatePresence>
         {visibleWindows.map((win) => (
-          <div key={win.id} className="pointer-events-auto">
-            <MacWindow
-              win={win}
-              isFocused={win.zIndex === highestZ}
-              viewportMode={viewportMode}
+          <MacWindow
+            key={win.id}
+            win={win}
+            isFocused={win.zIndex === highestZ}
+            viewportMode={viewportMode}
+          >
+            <Suspense
+              fallback={
+                <div className="flex h-full items-center justify-center text-[12px] text-[#6e6e73]">
+                  Loading…
+                </div>
+              }
             >
-              <Suspense
-                fallback={
-                  <div className="flex h-full items-center justify-center text-[12px] text-[#6e6e73]">
-                    Loading…
-                  </div>
-                }
-              >
-                <WindowBody win={win} />
-              </Suspense>
-            </MacWindow>
-          </div>
+              <WindowBody win={win} />
+            </Suspense>
+          </MacWindow>
         ))}
       </AnimatePresence>
     </div>
@@ -84,6 +86,12 @@ function WindowBody({ win }: { win: OpenWindowState }) {
       return <ContactWindowContent />;
     case 'alert':
       return <AlertWindowContent windowId={win.id} />;
+    case 'github':
+      return <GitHubWindow />;
+    case 'achievements':
+      return <AchievementsWindow />;
+    case 'resume':
+      return <ResumeWindow />;
     case 'flight-deck':
       return <FlightDeckWindow />;
     case 'vision-2030':

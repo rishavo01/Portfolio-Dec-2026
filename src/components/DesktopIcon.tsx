@@ -5,18 +5,34 @@ import type { DesktopItem, ViewportMode } from '../types/desktop';
 interface DesktopIconProps {
   item: DesktopItem;
   viewportMode: ViewportMode;
+  viewportSize: { width: number; height: number };
+  layoutMode?: 'floating' | 'flow';
   registerIconEl: (id: string, el: HTMLElement | null) => void;
 }
 
 function getThumbDimensions(
   shape: DesktopItem['shape'],
   mode: ViewportMode,
+  viewportSize: { width: number; height: number },
   aspectRatio?: number
 ) {
   const isCompact = mode === 'mobile';
-  const isTablet = mode === 'tablet';
-  const baseH = isCompact ? 50 : isTablet ? 56 : 60;
-  const maxW = isCompact ? 104 : isTablet ? 114 : 126;
+  const vw = viewportSize.width;
+  const vh = viewportSize.height;
+  const baseH = isCompact
+    ? 48
+    : vw < 1120
+      ? 44
+      : vw < 1360 || vh < 780
+        ? 48
+        : 56;
+  const maxW = isCompact
+    ? 96
+    : vw < 1120
+      ? 96
+      : vw < 1360 || vh < 780
+        ? 104
+        : 118;
 
   if (aspectRatio && Number.isFinite(aspectRatio) && aspectRatio > 0) {
     if (aspectRatio < 0.92) {
@@ -25,7 +41,7 @@ function getThumbDimensions(
     }
     const idealW = Math.round(baseH * aspectRatio);
     if (idealW > maxW) {
-      return { width: maxW, height: Math.max(32, Math.round(maxW / aspectRatio)) };
+      return { width: maxW, height: Math.max(30, Math.round(maxW / aspectRatio)) };
     }
     return { width: idealW, height: baseH };
   }
@@ -44,6 +60,8 @@ function getThumbDimensions(
 export function DesktopIcon({
   item,
   viewportMode,
+  viewportSize,
+  layoutMode = 'floating',
   registerIconEl,
 }: DesktopIconProps) {
   const selectedIconIds = useDesktopStore((s) => s.selectedIconIds);
@@ -71,6 +89,8 @@ export function DesktopIcon({
 
   const lastTapRef = useRef<number>(0);
 
+  const isFlow = layoutMode === 'flow' || viewportMode === 'mobile';
+
   const basePos =
     viewportMode === 'mobile'
       ? item.mobilePos
@@ -78,10 +98,29 @@ export function DesktopIcon({
         ? item.tabletPos
         : item.desktopPos;
 
-  const dx = viewportMode === 'mobile' ? 0 : (liveOffset?.dx ?? iconOffset?.dx ?? 0);
-  const dy = viewportMode === 'mobile' ? 0 : (liveOffset?.dy ?? iconOffset?.dy ?? 0);
+  const dims = getThumbDimensions(item.shape, viewportMode, viewportSize, item.aspectRatio);
 
-  const dims = getThumbDimensions(item.shape, viewportMode, item.aspectRatio);
+  // Clamp floating offsets strictly within accessible desktop bounds (clear of edges & bottom dock)
+  const clampFloatingOffset = (rawDx: number, rawDy: number) => {
+    const basePxX = (basePos.x / 100) * viewportSize.width;
+    const basePxY = (basePos.y / 100) * viewportSize.height;
+    const halfW = Math.max(dims.width, 96) / 2 + 10;
+    const halfH = (dims.height + 28) / 2 + 10;
+    const minDx = Math.ceil(halfW - basePxX);
+    const maxDx = Math.floor(viewportSize.width - halfW - basePxX);
+    const minDy = Math.ceil(halfH - basePxY);
+    const maxDy = Math.floor(viewportSize.height - 114 - halfH - basePxY);
+    return {
+      dx: Math.round(Math.max(minDx, Math.min(maxDx, rawDx))),
+      dy: Math.round(Math.max(minDy, Math.min(maxDy, rawDy))),
+    };
+  };
+
+  const rawDx = isFlow ? 0 : (liveOffset?.dx ?? iconOffset?.dx ?? 0);
+  const rawDy = isFlow ? 0 : (liveOffset?.dy ?? iconOffset?.dy ?? 0);
+  const clamped = isFlow ? { dx: 0, dy: 0 } : clampFloatingOffset(rawDx, rawDy);
+  const dx = clamped.dx;
+  const dy = clamped.dy;
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button === 2) return;
@@ -90,7 +129,7 @@ export function DesktopIcon({
 
     selectIcon(item.id, e.shiftKey || e.metaKey || e.ctrlKey);
 
-    if (viewportMode === 'mobile') {
+    if (isFlow) {
       return;
     }
 
@@ -99,8 +138,8 @@ export function DesktopIcon({
       pointerId: e.pointerId,
       startX: e.clientX,
       startY: e.clientY,
-      originDx: iconOffset?.dx ?? 0,
-      originDy: iconOffset?.dy ?? 0,
+      originDx: dx,
+      originDy: dy,
       moved: false,
       pointerType: e.pointerType,
     };
@@ -119,18 +158,15 @@ export function DesktopIcon({
     }
 
     if (d.moved) {
-      setLiveOffset({
-        dx: Math.round(d.originDx + deltaX),
-        dy: Math.round(d.originDy + deltaY),
-      });
+      setLiveOffset(clampFloatingOffset(d.originDx + deltaX, d.originDy + deltaY));
     }
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
     const d = dragRef.current;
 
-    if (viewportMode === 'mobile') {
-      // Touch-friendly single tap opens project on mobile
+    if (isFlow) {
+      // Touch-friendly single tap opens project in compact flow layout
       e.stopPropagation();
       openItem(item.id);
       return;
@@ -194,14 +230,23 @@ export function DesktopIcon({
       onKeyDown={handleKeyDown}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      style={{
-        left: `${basePos.x}%`,
-        top: `${basePos.y}%`,
-        transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`,
-        zIndex: isDragging ? 25 : isSelected ? 12 : isHovered ? 11 : 5,
-        touchAction: viewportMode === 'mobile' ? 'manipulation' : 'none',
-      }}
-      className={`desktop-icon-node absolute flex flex-col items-center outline-none focus-visible:ring-2 focus-visible:ring-[#0a60ff] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent rounded ${
+      style={
+        isFlow
+          ? {
+              zIndex: isSelected ? 12 : 5,
+              touchAction: 'manipulation',
+            }
+          : {
+              left: `${basePos.x}%`,
+              top: `${basePos.y}%`,
+              transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`,
+              zIndex: isDragging ? 25 : isSelected ? 12 : isHovered ? 11 : 5,
+              touchAction: 'none',
+            }
+      }
+      className={`desktop-icon-node ${
+        isFlow ? 'relative' : 'absolute'
+      } flex flex-col items-center outline-none focus-visible:ring-2 focus-visible:ring-[#0a60ff] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent rounded ${
         isDragging ? 'cursor-grabbing' : 'cursor-pointer'
       }`}
     >
@@ -267,7 +312,9 @@ export function DesktopIcon({
 
       {/* Bold uppercase white label with macOS Finder blue highlight when selected */}
       <div
-        className="mt-[7px] flex items-center justify-center max-w-[132px]"
+        className={`mt-[6px] flex items-center justify-center ${
+          isFlow ? 'max-w-[116px]' : 'max-w-[118px] xl:max-w-[128px]'
+        }`}
       >
         <span
           className={`desktop-icon-label block break-words ${

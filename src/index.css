@@ -30,24 +30,38 @@
 /* Desktop icon label styling — crisp contrast on light wallpaper without cards */
 .desktop-icon-label {
   font-family: var(--font-macos);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
-  line-height: 1.2em;
+  line-height: 1.18em;
   letter-spacing: 0.015em;
   text-transform: uppercase;
   color: #ffffff;
   text-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.82),
-    0 0 4px rgba(0, 0, 0, 0.52),
-    0 2px 8px rgba(0, 0, 0, 0.28);
+    0 1px 2px rgba(0, 0, 0, 0.88),
+    0 0 5px rgba(0, 0, 0, 0.56),
+    0 2px 9px rgba(0, 0, 0, 0.32);
   text-align: center;
   transition: background-color 120ms ease, padding 120ms ease, color 120ms ease;
+}
+
+@media (max-width: 1366px) {
+  .desktop-icon-label {
+    font-size: 11.5px;
+    line-height: 1.16em;
+  }
+}
+
+@media (max-width: 1120px) {
+  .desktop-icon-label {
+    font-size: 10.5px;
+    line-height: 1.14em;
+  }
 }
 
 @media (max-width: 809.98px) {
   .desktop-icon-label {
     font-size: 11px;
-    line-height: 1.15em;
+    line-height: 1.16em;
   }
 }
 

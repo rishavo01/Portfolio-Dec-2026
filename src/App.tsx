@@ -27,10 +27,22 @@ export default function App() {
 
   const [booted, setBooted] = useState(false);
   const [marquee, setMarquee] = useState<MarqueeBox | null>(null);
+  const [viewportSize, setViewportSize] = useState(() => ({
+    width: typeof window !== 'undefined' ? window.innerWidth : 1440,
+    height: typeof window !== 'undefined' ? window.innerHeight : 900,
+  }));
   const desktopRef = useRef<HTMLElement | null>(null);
   const dockWrapRef = useRef<HTMLDivElement | null>(null);
   const iconElementsRef = useRef<Map<string, HTMLElement>>(new Map());
   const marqueeActiveRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    const onResize = () => {
+      setViewportSize({ width: window.innerWidth, height: window.innerHeight });
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const registerIconEl = useCallback((id: string, el: HTMLElement | null) => {
     if (el) {
@@ -40,13 +52,9 @@ export default function App() {
     }
   }, []);
 
-  const visibleDesktopItems = DESKTOP_ITEMS.filter((item) => {
-    const vis = item.desktopVisibility ?? 'all';
-    if (vis === 'finder-only') return false;
-    if (viewportMode === 'desktop') return true;
-    if (viewportMode === 'tablet') return vis === 'all' || vis === 'desktop-tablet';
-    return vis === 'all';
-  });
+  // All 20 approved applications remain visible on desktop & scrollable compact screens
+  const visibleDesktopItems = DESKTOP_ITEMS;
+  const isCompactScrollable = viewportMode === 'mobile';
 
   // Boot trigger + URL deep-link resolution
   useEffect(() => {
@@ -61,6 +69,10 @@ export default function App() {
       const systemKinds: WindowKind[] = ['notes', 'terminal', 'gallery', 'bin', 'finder', 'contact'];
       if (systemKinds.includes(target as WindowKind)) {
         openSystemWindow(target as WindowKind);
+        return;
+      }
+      if (target === 'github') {
+        openItem('github-hub');
         return;
       }
       const match = DESKTOP_ITEMS.find((i) => i.id === target);
@@ -88,7 +100,7 @@ export default function App() {
 
     if (reducedMotion) {
       gsap.set(iconNodes, { opacity: 1, scale: 1 });
-      if (dockEl) gsap.set(dockEl, { opacity: 1, y: 0 });
+      if (dockEl) gsap.set(dockEl, { opacity: 1, clearProps: 'transform' });
       return;
     }
 
@@ -215,20 +227,41 @@ export default function App() {
         aria-label="Interactive Portfolio Desktop"
         onPointerDown={handleDesktopPointerDown}
         onContextMenu={handleDesktopContextMenu}
-        className="relative z-10 h-full w-full overflow-hidden"
+        className={`relative z-10 h-full w-full ${
+          isCompactScrollable
+            ? 'macos-scroll overflow-y-auto overflow-x-hidden'
+            : 'overflow-hidden'
+        }`}
       >
         <h1 className="sr-only">
-          Rishav Singh — Software Developer, Founder &amp; Builder Portfolio
+          Rishav Singh — Software Developer, Founder &amp; Aspiring Computer Engineer Portfolio
         </h1>
 
-        {visibleDesktopItems.map((item) => (
-          <DesktopIcon
-            key={item.id}
-            item={item}
-            viewportMode={viewportMode}
-            registerIconEl={registerIconEl}
-          />
-        ))}
+        {isCompactScrollable ? (
+          <div className="grid grid-cols-2 min-[600px]:grid-cols-3 gap-x-[12px] gap-y-[22px] pl-[72px] pr-[14px] pt-[22px] pb-[32px] items-start justify-items-center">
+            {visibleDesktopItems.map((item) => (
+              <DesktopIcon
+                key={item.id}
+                item={item}
+                viewportMode={viewportMode}
+                viewportSize={viewportSize}
+                layoutMode="flow"
+                registerIconEl={registerIconEl}
+              />
+            ))}
+          </div>
+        ) : (
+          visibleDesktopItems.map((item) => (
+            <DesktopIcon
+              key={item.id}
+              item={item}
+              viewportMode={viewportMode}
+              viewportSize={viewportSize}
+              layoutMode="floating"
+              registerIconEl={registerIconEl}
+            />
+          ))
+        )}
 
         {/* Translucent blue macOS Finder drag-selection rectangle */}
         <SelectionMarquee box={marquee} />
@@ -238,7 +271,7 @@ export default function App() {
       <WindowManager viewportMode={viewportMode} />
 
       {/* Floating macOS Dock (bottom-center on desktop/tablet, left-vertical on mobile) */}
-      <div ref={dockWrapRef}>
+      <div ref={dockWrapRef} className="pointer-events-none fixed inset-0 z-[150]">
         <Dock viewportMode={viewportMode} />
       </div>
 

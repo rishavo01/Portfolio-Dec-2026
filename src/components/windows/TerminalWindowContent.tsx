@@ -137,7 +137,7 @@ export default function TerminalWindowContent() {
 
       case 'skills':
         lines = [
-          { text: 'Technical Stack:', tone: 'accent' },
+          { text: 'Core Stack (run "open tech-stack" to search all 18 engineering categories):', tone: 'accent' },
           ...NOTES_DATA.resume.items.map((s) => ({ text: `  • ${s}` })),
         ];
         break;
@@ -167,9 +167,19 @@ export default function TerminalWindowContent() {
           lines = [{ text: 'Usage: open <project-id>  (e.g. open meropharma)', tone: 'error' }];
           break;
         }
-        if (target === 'notes' || target === 'about' || target === 'cv') {
+        if (target === 'notes' || target === 'about') {
           openSystemWindow('notes', { notesTab: 'about' });
-          lines = [{ text: 'Opened About / Notes window.', tone: 'success' }];
+          lines = [{ text: 'Opened About Me window.', tone: 'success' }];
+          break;
+        }
+        if (target === 'cv' || target === 'resume') {
+          openItem('resume');
+          lines = [{ text: 'Launching "My Résumé"...', tone: 'success' }];
+          break;
+        }
+        if (target === 'github') {
+          openItem('github-hub');
+          lines = [{ text: 'Launching "GitHub"...', tone: 'success' }];
           break;
         }
         if (target === 'gallery' || target === 'photos') {

@@ -74,8 +74,8 @@ export function Dock({ viewportMode }: DockProps) {
       onMouseLeave={() => mouseX.set(Infinity)}
       className={
         isVertical
-          ? 'macos-dock-surface fixed left-[14px] top-1/2 z-[150] -translate-y-1/2 flex flex-col items-center gap-[8px] rounded-[18px] px-[8px] py-[12px]'
-          : 'macos-dock-surface fixed bottom-[28px] md:bottom-[42px] left-1/2 z-[150] -translate-x-1/2 flex flex-row items-end gap-[10px] md:gap-[12px] rounded-[20px] px-[14px] md:px-[18px] py-[9px]'
+          ? 'macos-dock-surface pointer-events-auto fixed left-[10px] top-1/2 z-[150] -translate-y-1/2 flex max-h-[calc(100dvh-20px)] flex-col items-center gap-[6px] overflow-y-auto rounded-[16px] px-[7px] py-[10px]'
+          : 'macos-dock-surface pointer-events-auto fixed bottom-[28px] md:bottom-[42px] left-1/2 z-[150] -translate-x-1/2 flex flex-row items-end gap-[10px] md:gap-[12px] rounded-[20px] px-[14px] md:px-[18px] py-[9px]'
       }
     >
       {groups.map((group, groupIdx) => {
@@ -87,7 +87,7 @@ export function Dock({ viewportMode }: DockProps) {
             key={group}
             className={
               isVertical
-                ? 'flex flex-col items-center gap-[8px]'
+                ? 'flex flex-col items-center gap-[6px]'
                 : 'flex flex-row items-end gap-[10px] md:gap-[12px]'
             }
           >
@@ -156,8 +156,8 @@ function DockIconButton({
   const ref = useRef<HTMLButtonElement | null>(null);
   const [hovered, setHovered] = useState(false);
 
-  const baseSize = isVertical ? 34 : 42;
-  const maxSize = isVertical ? 34 : 58;
+  const baseSize = isVertical ? 31 : 42;
+  const maxSize = isVertical ? 31 : 58;
 
   const distance = useTransform(mouseX, (val) => {
     if (isVertical || reducedMotion || !ref.current || !Number.isFinite(val)) {

@@ -70,6 +70,18 @@ export default function EducationWindow() {
         ))}
       </div>
 
+      {/* Academic Programming Projects */}
+      <div className="mt-[10px] rounded-[2px] bg-white px-[14px] py-[11px] shadow-[0_0_0_0.5px_rgba(0,0,0,0.08)]">
+        <div className="text-[11.5px] font-bold uppercase tracking-wide text-[#48484a]">
+          Academic Programming Projects
+        </div>
+        <ul className="mt-[6px] space-y-[3px] pl-[15px] list-disc text-[12px] leading-[1.5] text-[#48484a]">
+          {EDUCATION_DATA.academicProjects.map((proj) => (
+            <li key={proj}>{proj}</li>
+          ))}
+        </ul>
+      </div>
+
       {/* Next Direction */}
       <div className="mt-[10px] rounded-[2px] border-l-2 border-[#0a60ff] bg-white px-[14px] py-[10px] shadow-[0_0_0_0.5px_rgba(0,0,0,0.06)]">
         <div

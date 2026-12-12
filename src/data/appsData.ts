@@ -243,89 +243,95 @@ export interface LabTrack {
   id: string;
   code: string;
   title: string;
-  status: 'Core Focus' | 'Exploring' | 'Hands-On';
+  status: 'Existing Work' | 'Core Study Track' | 'Future Learning Interest';
   summary: string;
   topics: string[];
 }
 
 export const ENGINEERING_LAB_DATA = {
   intro:
-    'A personal technical notebook bridging software engineering with computer engineering, hardware, semiconductors, and practical artificial intelligence.',
+    'A personal technical workbench connecting my existing full-stack software and academic builds with my longer-term path into computer engineering, semiconductor technology, hardware, embedded systems, robotics, and applied AI.',
+  existingBuilds: [
+    'Production multi-tenant web software & Linux/Docker deployments (MeroPharma, Inspired IT Services)',
+    'Interactive numerical & scientific software prototypes (Projectile Motion Simulator, Mole Calculator, Complex Number Calculator)',
+    'Academic web and inventory systems (Hospital Appointment Booking System, Chemical Inventory System)',
+  ],
   tracks: [
     {
       id: 'ce',
       code: 'LAB-01',
-      title: 'Computer Engineering',
-      status: 'Core Focus',
+      title: 'Computer Engineering & Architecture',
+      status: 'Core Study Track',
       summary:
-        'Preparing for formal study in computer engineering — understanding how instruction sets, memory hierarchies, operating systems, and networked hardware come together.',
+        'Preparing for undergraduate study in computer engineering — connecting instruction set architecture, CPU pipelines, memory hierarchies, and operating systems with how modern software actually runs.',
       topics: [
-        'Digital logic & combinational/sequential circuits',
-        'CPU architecture, pipelining & cache hierarchies',
-        'Operating systems, processes & low-level memory',
-        'Hardware-software co-design',
+        'Digital logic design & combinational/sequential circuits',
+        'Computer architecture, RISC-V/ARM ISAs, pipelining & cache hierarchies',
+        'Operating systems, processes, virtual memory & concurrency',
+        'Hardware-software co-design trade-offs',
       ],
     },
     {
       id: 'semiconductors',
       code: 'LAB-02',
-      title: 'Semiconductor Technology',
-      status: 'Exploring',
+      title: 'Semiconductors & Chip Design',
+      status: 'Future Learning Interest',
       summary:
-        'Fascinated by how modern chips are physically manufactured and scaled — from MOSFET physics and lithography to packaging, yield, and specialized accelerators.',
+        'Deep curiosity about how silicon chips are designed, verified, and fabricated — from HDL logic synthesis and MOSFET physics to lithography, advanced packaging, and specialized compute.',
       topics: [
+        'Chip design flow concepts (RTL in Verilog/VHDL/SystemVerilog, FPGA prototyping)',
         'Transistor fundamentals & CMOS scaling trade-offs',
-        'Photolithography & modern fabrication pipelines',
-        'Chiplets, advanced packaging & interconnect bottlenecks',
-        'Energy efficiency & thermal limits in modern silicon',
+        'Photolithography, wafer fabrication & yield economics',
+        'Chiplets, advanced packaging & power/thermal limits in modern silicon',
       ],
     },
     {
-      id: 'hardware',
+      id: 'hardware-embedded',
       code: 'LAB-03',
-      title: 'Computer Hardware & Electronics',
-      status: 'Hands-On',
+      title: 'Hardware, Electronics & Embedded',
+      status: 'Future Learning Interest',
       summary:
-        'Exploring practical circuits, microcontrollers, sensors, and embedded interfaces to connect physical electronics with software systems.',
+        'Exploring practical electronics, microcontrollers, PCB layout, and embedded software to connect physical sensors and actuators cleanly with higher-level applications.',
       topics: [
-        'Circuit fundamentals, power regulation & signal integrity',
-        'Microcontroller prototyping & serial communication',
-        'Measuring & visualizing sensor telemetry',
+        'Circuit fundamentals, power regulation & PCB design (KiCad)',
+        'Microcontrollers & prototyping platforms (Arduino, ESP32, Raspberry Pi)',
+        'Embedded firmware, serial protocols & sensor telemetry',
+        'Robotics fundamentals: actuation, control loops & autonomy concepts',
       ],
     },
     {
       id: 'ai',
       code: 'LAB-04',
-      title: 'Artificial Intelligence',
-      status: 'Exploring',
+      title: 'Artificial Intelligence & ML',
+      status: 'Core Study Track',
       summary:
-        'Studying practical, grounded machine learning — focusing on forecasting, structured data modeling, and real decision-support tools rather than hype.',
+        'Studying practical, grounded machine learning — focusing on structured data modeling, time-series demand forecasting, and reliable applied AI integration rather than hype.',
       topics: [
-        'Time-series forecasting for real inventory workflows',
-        'Data preparation, feature engineering & model evaluation',
-        'Integrating inference cleanly into web applications',
+        'Time-series forecasting for real pharmacy inventory workflows',
+        'Data preparation, feature engineering & honest model evaluation',
+        'Applied AI workflows, retrieval systems & structured inference in web apps',
       ],
     },
     {
       id: 'experimental',
       code: 'LAB-05',
       title: 'Experimental Engineering Projects',
-      status: 'Hands-On',
+      status: 'Existing Work',
       summary:
-        'Small focused builds — physics simulators, calculators, scientific utilities, and desktop interface experiments — designed to test ideas quickly from first principles.',
+        'Focused hands-on software prototypes built from first principles — physics simulators, stoichiometry & complex-math utilities, and spatial desktop UI engineering.',
       topics: [
-        'Numerical physics & kinematic motion simulation',
-        'Domain-specific calculators (stoichiometry & complex analysis)',
-        'Interactive architecture & OS-inspired UI engineering',
+        'Numerical physics & 2D kinematic motion simulation',
+        'Domain-specific scientific calculators (stoichiometry & complex analysis)',
+        'Interactive architecture diagrams & OS-inspired interface engineering',
       ],
     },
   ] as LabTrack[],
   stackLayers: [
     { level: 'L4', name: 'Applied AI & SaaS', note: 'Forecasting models, multi-tenant web applications, user interfaces' },
     { level: 'L3', name: 'Systems & Runtime', note: 'Linux, Docker containers, PostgreSQL storage engines, networking' },
-    { level: 'L2', name: 'Architecture & ISA', note: 'Instruction pipelines, caches, memory controllers, buses' },
-    { level: 'L1', name: 'Digital Logic & Electronics', note: 'Logic gates, flip-flops, timing, embedded microcontrollers' },
-    { level: 'L0', name: 'Semiconductor Physics', note: 'Silicon wafers, CMOS transistors, lithography, thermal limits' },
+    { level: 'L2', name: 'Architecture & ISA', note: 'Instruction pipelines, caches, RISC-V/ARM concepts, memory buses' },
+    { level: 'L1', name: 'Digital Logic, Embedded & Robotics', note: 'Logic gates, Verilog/FPGA study, microcontrollers, electronics' },
+    { level: 'L0', name: 'Semiconductor Physics & Silicon', note: 'Silicon wafers, CMOS transistors, lithography, thermal limits' },
   ],
 };
 
@@ -445,42 +451,42 @@ export const SYSTEM_DESIGN_DATA = {
   topics: [
     {
       id: 'multitenant',
-      title: 'Multi-Tenant SaaS',
+      title: 'Multi-Tenant & Isolation',
       points: [
-        'Shared-database, tenant-scoped architecture keeps operational overhead lean while enforcing strict tenant ID scoping on every query.',
-        'Tenant context is attached in authentication middleware and propagated down to data-access helpers.',
+        'Shared-database, tenant-scoped relational architecture keeps operations lean while enforcing strict tenant ID filtering on every data read and write.',
+        'Tenant context is derived solely from verified authentication tokens on the server — never trusted from client-supplied request parameters.',
       ],
     },
     {
       id: 'database',
-      title: 'Database Architecture',
+      title: 'Database & Indexing',
       points: [
-        'Normalized PostgreSQL schema with explicit foreign keys, constraints, and composite indexes for high-frequency lookups.',
-        'Transactional writes protect critical inventory and invoice consistency.',
+        'Normalized PostgreSQL schema with explicit foreign keys, batch/expiry constraints, and composite indexes keyed by tenant identifier for fast counter search.',
+        'ACID transactions keep stock batch deductions, supplier purchases, and POS billing invoices strictly synchronized.',
       ],
     },
     {
       id: 'authz',
-      title: 'Auth & Authorization',
+      title: 'Auth, RBAC & Security',
       points: [
-        'Separates authentication (who you are) from role-based authorization (what actions you can perform inside a specific pharmacy workspace).',
-        'Secrets and signing keys remain strictly environment-injected and never hardcoded.',
+        'Separates authentication (verified user identity) from role-based access control (owner, pharmacist, cashier permissions scoped per organization).',
+        'Applies HTTPS/TLS termination, strict input validation, security headers, rate limiting, and environment-isolated secrets following OWASP fundamentals.',
       ],
     },
     {
       id: 'api',
-      title: 'API & Realtime Design',
+      title: 'REST, WebSockets & Proxy',
       points: [
-        'Predictable resource-oriented REST endpoints paired with Socket.IO channels for immediate multi-terminal updates.',
-        'Input validation at boundaries keeps malformed payloads out of domain services.',
+        'Resource-oriented REST endpoints handle billing, inventory, and reporting while tenant-scoped Socket.IO rooms propagate live stock updates across terminals.',
+        'Nginx sits at the edge for TLS termination, static asset serving, compression, and seamless HTTP + WebSocket proxying.',
       ],
     },
     {
-      id: 'docker',
-      title: 'Docker Infrastructure',
+      id: 'scale',
+      title: 'Caching, Scale & Reliability',
       points: [
-        'Linux host running isolated containers for reverse proxy, backend service, and PostgreSQL with persistent data volumes.',
-        'Predictable container builds simplify rollouts, rollbacks, and local onboarding.',
+        'Read-heavy reference catalogs and repeated lookups benefit from layered caching strategies alongside targeted PostgreSQL query indexing.',
+        'Dockerized Linux services, container health checks, structured logs, and routine automated backups support predictable deployments and fast recovery.',
       ],
     },
   ],
@@ -619,10 +625,13 @@ export const EXPERIMENTS_DATA: ExperimentItem[] = [
   },
 ];
 
+export const EXPERIMENTS_EXPLORATION_NOTE =
+  'Beyond these five completed academic and utility builds, I actively explore applied AI/ML prototyping and blockchain/Web3 smart-contract concepts as ongoing learning tracks — only completed work is listed above.';
+
 export interface ResearchItem {
   id: string;
   title: string;
-  status: 'Proposed Project' | 'Active Study Interest';
+  status: 'Proposed Research' | 'Ongoing Exploration' | 'Research Interest';
   domain: string;
   summary: string;
   questions: string[];
@@ -630,52 +639,53 @@ export interface ResearchItem {
 
 export const RESEARCH_DATA = {
   integrityNote:
-    'Academic transparency: All items below represent my active research interests, coursework explorations, and proposed projects — not completed or peer-reviewed published papers.',
+    'Academic transparency: All entries below represent my research interests, ongoing self-study, and proposed projects — not completed or peer-reviewed published papers.',
+  publishedStatus: 'Published Research: None yet — no formal or peer-reviewed publications to date.',
   items: [
     {
       id: 'ml-pharmacy',
-      title: 'Machine Learning for Pharmacy Demand Forecasting',
-      status: 'Proposed Project',
-      domain: 'Applied Machine Learning · Healthcare Operations',
+      title: 'Machine Learning & Time Series Forecasting for Pharmacy Demand',
+      status: 'Proposed Research',
+      domain: 'Applied Machine Learning · Time Series Forecasting',
       summary:
-        'Inspired directly by building MeroPharma: exploring practical time-series forecasting methods to help local pharmacies anticipate seasonal medicine demand, reduce stockouts, and minimize expiry waste.',
+        'Directly motivated by MeroPharma: investigating practical time-series forecasting models to help independent pharmacies predict seasonal medicine demand, prevent stockouts, and cut expiry waste.',
       questions: [
-        'How well do lightweight forecasting models perform on sparse, noisy sales histories typical of small independent pharmacies?',
-        'How can seasonality and expiry-batch constraints be combined into clear reorder suggestions for operators?',
+        'How accurately do lightweight time-series models perform on sparse, noisy sales histories typical of local independent pharmacies?',
+        'How can seasonality and batch-expiry windows be combined into transparent reorder suggestions for operators?',
       ],
     },
     {
       id: 'semiconductor-tech',
       title: 'Semiconductor Technology & Modern Silicon Scaling',
-      status: 'Active Study Interest',
+      status: 'Ongoing Exploration',
       domain: 'Hardware · Microelectronics',
       summary:
-        'Studying how transistor architecture, lithography advances, and modern packaging techniques sustain computing performance as traditional geometric scaling slows.',
+        'Studying how transistor architecture, lithography advances, and modern packaging sustain compute efficiency as traditional geometric scaling slows.',
       questions: [
-        'How do architectural choices like specialized accelerators and chiplet packaging offset physical power/thermal limits?',
-        'Where do hardware bottlenecks directly shape how software and AI workloads are written?',
+        'How do specialized accelerators and chiplet packaging offset physical power and thermal limits?',
+        'Where do hardware constraints directly shape how software and ML workloads are structured?',
       ],
     },
     {
-      id: 'computer-engineering',
-      title: 'Computer Engineering & Systems Architecture',
-      status: 'Active Study Interest',
-      domain: 'Computer Engineering',
+      id: 'computer-architecture',
+      title: 'Computer Architecture & Computer Engineering Foundations',
+      status: 'Ongoing Exploration',
+      domain: 'Computer Engineering · Systems Architecture',
       summary:
-        'Preparing for undergraduate computer engineering study with a focus on digital systems, computer architecture, operating systems, and reliable hardware-software interfaces.',
+        'Preparing for undergraduate computer engineering study with a focus on digital systems, CPU architecture, memory hierarchies, operating systems, and hardware-software boundaries.',
       questions: [
-        'How can end-to-end understanding of memory hierarchies and OS internals guide more efficient application architectures?',
+        'How does end-to-end understanding of caches, instruction pipelines, and OS internals lead to better systems software?',
       ],
     },
     {
       id: 'practical-ai',
-      title: 'Practical Applications of Artificial Intelligence',
-      status: 'Active Study Interest',
-      domain: 'Applied Artificial Intelligence',
+      title: 'Practical Applications of Artificial Intelligence & Technology',
+      status: 'Research Interest',
+      domain: 'Applied AI · Real-World Systems',
       summary:
-        'Exploring grounded, domain-specific applications of AI — decision support, educational tools, and operational automation — where accuracy, latency, and usability matter more than novelty.',
+        'Exploring grounded, domain-specific applications of artificial intelligence and software technology — operational decision support, educational tooling, and practical automation for everyday businesses.',
       questions: [
-        'How do we evaluate AI features rigorously so they reliably assist real users instead of introducing brittle failure modes?',
+        'How should applied AI features be evaluated so they reliably assist real operators without introducing brittle failure modes?',
       ],
     },
   ] as ResearchItem[],
@@ -811,6 +821,18 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
       'Supported beginners through hands-on workshops, debugging sessions, and hackathon preparation.',
     ],
   },
+  {
+    id: 'hackathon-leadership',
+    role: 'Hackathon Organizer & Student Leader',
+    organization: 'Student Developer Community',
+    status: 'Ongoing',
+    summary:
+      'Helped plan, coordinate, and mentor student hackathons and coding events focused on collaborative prototyping and practical problem-solving.',
+    highlights: [
+      'Organized event logistics, technical mentoring support, and demo showcases for student teams.',
+      'Encouraged younger builders to ship working prototypes under real time constraints.',
+    ],
+  },
 ];
 
 export const BEYOND_CODE_DATA = {
@@ -871,9 +893,16 @@ export const EDUCATION_DATA = {
   ],
   honors: [
     {
-      title: 'Best Coding & Computer Science Student',
-      detail: 'Recognized for excellence in programming, computer science coursework, and technical initiative.',
+      title: 'Best Coding & Computer Science Student (Grade 12, 2026)',
+      detail: 'Recognized at Deerwalk Sifal School for excellence in programming, computer science coursework, and technical initiative.',
     },
+  ],
+  academicProjects: [
+    'Hospital Appointment Booking System — clinic scheduling & relational booking workflows',
+    'Chemical Inventory System — laboratory reagent ledger & stock visibility',
+    'Mole Calculator — interactive chemistry stoichiometry & Avogadro unit converter',
+    'Projectile Motion Simulator — 2D kinematics trajectory & parameter visualizer',
+    'Complex Number Calculator — rectangular arithmetic, modulus & Argand plane helper',
   ],
   futureGoal:
     'Planning to pursue an undergraduate degree in Computer Engineering to combine my practical experience building software and startups with deeper foundations in hardware, semiconductors, operating systems, and applied AI.',

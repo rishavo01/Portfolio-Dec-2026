@@ -9,44 +9,87 @@ import type {
   WindowRect,
 } from '../types/desktop';
 
-const LEGACY_STORAGE_KEY = 'desktop-portfolio-icon-offsets-v1';
-const STORAGE_KEY = 'desktop-portfolio-icon-offsets-v2';
+const LEGACY_V1_STORAGE_KEY = 'desktop-portfolio-icon-offsets-v1';
+const LEGACY_V2_STORAGE_KEY = 'desktop-portfolio-icon-offsets-v2';
+const STORAGE_KEY = 'desktop-portfolio-icon-offsets-v3';
+
+const EXCLUDED_APP_IDS = new Set([
+  'kinetic',
+  'monolith',
+  'signal-lab',
+  'nightshift',
+  'nepal-atlas',
+  'shubham',
+  'certificates',
+]);
 
 const ACTIVE_DESKTOP_IDS = new Set(
   DESKTOP_ITEMS.filter((i) => (i.desktopVisibility ?? 'all') !== 'finder-only').map((i) => i.id)
 );
 
+function sanitizeOffsets(
+  parsed: Record<string, IconOffset> | null | undefined,
+  maxDelta = 320
+): { cleaned: Record<string, IconOffset>; mutated: boolean } {
+  const cleaned: Record<string, IconOffset> = {};
+  let mutated = false;
+  if (!parsed || typeof parsed !== 'object') {
+    return { cleaned, mutated: false };
+  }
+  for (const [id, offset] of Object.entries(parsed)) {
+    if (
+      ACTIVE_DESKTOP_IDS.has(id) &&
+      !EXCLUDED_APP_IDS.has(id) &&
+      offset &&
+      typeof offset.dx === 'number' &&
+      Number.isFinite(offset.dx) &&
+      typeof offset.dy === 'number' &&
+      Number.isFinite(offset.dy)
+    ) {
+      const dx = Math.round(Math.max(-maxDelta, Math.min(maxDelta, offset.dx)));
+      const dy = Math.round(Math.max(-maxDelta, Math.min(maxDelta, offset.dy)));
+      cleaned[id] = { dx, dy };
+      if (dx !== offset.dx || dy !== offset.dy) mutated = true;
+    } else {
+      mutated = true;
+    }
+  }
+  return { cleaned, mutated };
+}
+
 function loadSavedOffsets(): Record<string, IconOffset> {
   try {
-    // Clear stale v1 layout offsets so removed icons or old coordinates never reappear
-    if (window.localStorage.getItem(LEGACY_STORAGE_KEY) !== null) {
-      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+    // Remove obsolete v1 layout offsets without touching unrelated localStorage keys
+    if (window.localStorage.getItem(LEGACY_V1_STORAGE_KEY) !== null) {
+      window.localStorage.removeItem(LEGACY_V1_STORAGE_KEY);
     }
 
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw) as Record<string, IconOffset>;
-    if (!parsed || typeof parsed !== 'object') return {};
-
-    // Prune any offset belonging to a removed or non-desktop item
-    const cleaned: Record<string, IconOffset> = {};
-    let mutated = false;
-    for (const [id, offset] of Object.entries(parsed)) {
-      if (
-        ACTIVE_DESKTOP_IDS.has(id) &&
-        offset &&
-        typeof offset.dx === 'number' &&
-        typeof offset.dy === 'number'
-      ) {
-        cleaned[id] = offset;
-      } else {
-        mutated = true;
+    const rawV3 = window.localStorage.getItem(STORAGE_KEY);
+    if (rawV3) {
+      const parsed = JSON.parse(rawV3) as Record<string, IconOffset>;
+      const { cleaned, mutated } = sanitizeOffsets(parsed, 1200);
+      if (mutated) {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned));
       }
+      // Clean up legacy v2 key if still present
+      if (window.localStorage.getItem(LEGACY_V2_STORAGE_KEY) !== null) {
+        window.localStorage.removeItem(LEGACY_V2_STORAGE_KEY);
+      }
+      return cleaned;
     }
-    if (mutated) {
+
+    // Safe versioned migration from v2 -> v3: preserve valid offsets for active apps,
+    // prune excluded apps, and leave restored 12 apps at collision-free defaults
+    const rawV2 = window.localStorage.getItem(LEGACY_V2_STORAGE_KEY);
+    if (rawV2) {
+      const parsedV2 = JSON.parse(rawV2) as Record<string, IconOffset>;
+      const { cleaned } = sanitizeOffsets(parsedV2, 240);
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned));
+      window.localStorage.removeItem(LEGACY_V2_STORAGE_KEY);
+      return cleaned;
     }
-    return cleaned;
+
+    return {};
   } catch {
     return {};
   }
@@ -79,21 +122,34 @@ function computeDefaultRect(
     };
   }
 
-  let width = Math.round(Math.min(Math.max(vw * 0.42, 460), 660));
-  let height = Math.round(Math.min(Math.max(vh * 0.62, 420), 600));
+  const maxAvailW = Math.max(320, vw - 32);
+  const maxAvailH = Math.max(320, vh - 116);
 
-  if (kind === 'notes' || kind === 'personal-notes' || kind === 'experiments') {
-    width = Math.round(Math.min(Math.max(vw * 0.48, 560), 720));
-    height = Math.round(Math.min(Math.max(vh * 0.64, 450), 600));
+  let width = Math.round(Math.min(Math.max(vw * 0.44, 480), 680, maxAvailW));
+  let height = Math.round(Math.min(Math.max(vh * 0.64, 420), 610, maxAvailH));
+
+  if (kind === 'tech-stack') {
+    width = Math.round(Math.min(Math.max(vw * 0.64, 680), 920, maxAvailW));
+    height = Math.round(Math.min(Math.max(vh * 0.72, 480), 660, maxAvailH));
+  } else if (
+    kind === 'notes' ||
+    kind === 'personal-notes' ||
+    kind === 'experiments' ||
+    kind === 'achievements' ||
+    kind === 'resume' ||
+    kind === 'github'
+  ) {
+    width = Math.round(Math.min(Math.max(vw * 0.50, 560), 740, maxAvailW));
+    height = Math.round(Math.min(Math.max(vh * 0.66, 450), 620, maxAvailH));
   } else if (kind === 'system-design' || kind === 'flight-deck' || kind === 'engineering-lab') {
-    width = Math.round(Math.min(Math.max(vw * 0.50, 580), 740));
-    height = Math.round(Math.min(Math.max(vh * 0.66, 460), 620));
+    width = Math.round(Math.min(Math.max(vw * 0.52, 580), 760, maxAvailW));
+    height = Math.round(Math.min(Math.max(vh * 0.68, 460), 630, maxAvailH));
   } else if (kind === 'finder') {
-    width = Math.round(Math.min(Math.max(vw * 0.48, 540), 700));
-    height = Math.round(Math.min(Math.max(vh * 0.64, 450), 600));
+    width = Math.round(Math.min(Math.max(vw * 0.50, 560), 720, maxAvailW));
+    height = Math.round(Math.min(Math.max(vh * 0.66, 450), 610, maxAvailH));
   } else if (kind === 'terminal') {
-    width = Math.round(Math.min(Math.max(vw * 0.44, 500), 640));
-    height = Math.round(Math.min(Math.max(vh * 0.52, 360), 460));
+    width = Math.round(Math.min(Math.max(vw * 0.44, 500), 640, maxAvailW));
+    height = Math.round(Math.min(Math.max(vh * 0.52, 360), 460, maxAvailH));
   } else if (kind === 'contact') {
     width = Math.round(Math.min(460, vw - 40));
     height = Math.round(Math.min(440, vh - 120));
@@ -134,6 +190,12 @@ function getWindowTitle(kind: WindowKind, itemTitle?: string): string {
       return 'Information about: Contact';
     case 'alert':
       return 'System Alert';
+    case 'github':
+      return 'GitHub — @rishavo01';
+    case 'achievements':
+      return 'Achievements & Certificates';
+    case 'resume':
+      return `My Résumé — ${PROFILE.name}`;
     case 'flight-deck':
       return 'Flight Deck — Aviation Log';
     case 'vision-2030':
@@ -145,7 +207,7 @@ function getWindowTitle(kind: WindowKind, itemTitle?: string): string {
     case 'system-design':
       return 'System Design — Architecture';
     case 'tech-stack':
-      return 'Tech Stack';
+      return 'Tech Stack — Engineering Library';
     case 'experiments':
       return 'Experiments';
     case 'research':

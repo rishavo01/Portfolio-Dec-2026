@@ -35,12 +35,17 @@ export default function ResearchWindow() {
       {/* Explicit academic transparency callout */}
       <div className="mt-[10px] flex items-start gap-[8px] border-l-2 border-[#1d1d1f] bg-white px-[12px] py-[9px] text-[12px] leading-[1.55] text-[#3a3a3c]">
         <BookOpen className="mt-[2px] h-[14px] w-[14px] shrink-0 text-[#1d1d1f]" />
-        <span>{RESEARCH_DATA.integrityNote}</span>
+        <div className="space-y-[3px]">
+          <p>{RESEARCH_DATA.integrityNote}</p>
+          <p className="text-[11.5px] font-semibold text-[#1d1d1f]">
+            {RESEARCH_DATA.publishedStatus}
+          </p>
+        </div>
       </div>
 
       {/* Status filter */}
       <div className="mt-[12px] flex flex-wrap gap-[5px]">
-        {(['All', 'Proposed Project', 'Active Study Interest'] as const).map((st) => (
+        {(['All', 'Proposed Research', 'Ongoing Exploration', 'Research Interest'] as const).map((st) => (
           <button
             key={st}
             type="button"
@@ -77,9 +82,11 @@ export default function ResearchWindow() {
               </div>
               <span
                 className={`shrink-0 rounded-[3px] px-[7px] py-[2px] text-[10.5px] font-semibold ${
-                  item.status === 'Proposed Project'
+                  item.status === 'Proposed Research'
                     ? 'bg-[#eef4ff] text-[#0a45b5] border border-[#0a60ff]/25'
-                    : 'bg-[#f4f4f2] text-[#48484a] border border-black/10'
+                    : item.status === 'Ongoing Exploration'
+                      ? 'bg-[#eefaf0] text-[#176428] border border-[#27c93f]/30'
+                      : 'bg-[#f4f4f2] text-[#48484a] border border-black/10'
                 }`}
               >
                 {item.status}

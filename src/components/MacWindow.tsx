@@ -103,12 +103,14 @@ export function MacWindow({
     const r = resizeStateRef.current;
     if (!r || r.pointerId !== e.pointerId) return;
     const minW =
-      win.kind === 'notes' ||
-      win.kind === 'personal-notes' ||
-      win.kind === 'experiments' ||
-      win.kind === 'system-design'
-        ? 440
-        : 340;
+      win.kind === 'tech-stack'
+        ? 520
+        : win.kind === 'notes' ||
+            win.kind === 'personal-notes' ||
+            win.kind === 'experiments' ||
+            win.kind === 'system-design'
+          ? 440
+          : 340;
     const minH = 260;
     const maxW = window.innerWidth - win.rect.x - 12;
     const maxH = window.innerHeight - win.rect.y - 16;
@@ -165,17 +167,21 @@ export function MacWindow({
       }
       exit={
         reducedMotion
-          ? { opacity: 0 }
-          : { opacity: 0, scale: 0.93, y: 10 }
+          ? { opacity: 0, transition: { duration: 0.01 } }
+          : { opacity: 0, scale: 0.95, y: 8, transition: { duration: 0.14, ease: 'easeOut' } }
       }
-      transition={{
-        type: 'spring',
-        stiffness: 420,
-        damping: 32,
-        mass: 0.72,
-      }}
+      transition={
+        reducedMotion
+          ? { duration: 0.01 }
+          : {
+              type: 'spring',
+              stiffness: 440,
+              damping: 33,
+              mass: 0.7,
+            }
+      }
       style={isMobile ? mobileStyle : desktopStyle}
-      className={`fixed flex flex-col overflow-hidden rounded-[10px] ${
+      className={`pointer-events-auto fixed flex flex-col overflow-hidden rounded-[10px] ${
         isDark
           ? 'bg-[#1e1e20] text-[#f5f5f7]'
           : 'bg-[#ececeb] text-[#1d1d1f]'

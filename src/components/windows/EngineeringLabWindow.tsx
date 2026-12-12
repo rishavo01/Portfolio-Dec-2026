@@ -38,6 +38,26 @@ export default function EngineeringLabWindow() {
           {ENGINEERING_LAB_DATA.intro}
         </p>
 
+        {/* Explicit distinction between existing builds and future learning tracks */}
+        <div className="rounded-[4px] border border-emerald-400/25 bg-emerald-500/[0.06] px-[12px] py-[10px]">
+          <div
+            style={{ fontFamily: 'var(--font-mono)' }}
+            className="text-[10.5px] font-semibold uppercase tracking-wider text-emerald-300"
+          >
+            Existing Engineering Builds (vs. Future Learning Tracks Below)
+          </div>
+          <ul className="mt-[6px] space-y-[4px] text-[12px] text-[#e4e4e7]">
+            {ENGINEERING_LAB_DATA.existingBuilds.map((item, idx) => (
+              <li key={idx} className="flex items-start gap-[7px]">
+                <span style={{ fontFamily: 'var(--font-mono)' }} className="text-emerald-400">
+                  ✓
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         {/* Track selector tabs */}
         <div className="flex flex-wrap gap-[5px]">
           {ENGINEERING_LAB_DATA.tracks.map((t) => {
