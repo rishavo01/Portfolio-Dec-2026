@@ -9,14 +9,44 @@ import type {
   WindowRect,
 } from '../types/desktop';
 
-const STORAGE_KEY = 'desktop-portfolio-icon-offsets-v1';
+const LEGACY_STORAGE_KEY = 'desktop-portfolio-icon-offsets-v1';
+const STORAGE_KEY = 'desktop-portfolio-icon-offsets-v2';
+
+const ACTIVE_DESKTOP_IDS = new Set(
+  DESKTOP_ITEMS.filter((i) => (i.desktopVisibility ?? 'all') !== 'finder-only').map((i) => i.id)
+);
 
 function loadSavedOffsets(): Record<string, IconOffset> {
   try {
+    // Clear stale v1 layout offsets so removed icons or old coordinates never reappear
+    if (window.localStorage.getItem(LEGACY_STORAGE_KEY) !== null) {
+      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+    }
+
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return {};
     const parsed = JSON.parse(raw) as Record<string, IconOffset>;
-    return parsed && typeof parsed === 'object' ? parsed : {};
+    if (!parsed || typeof parsed !== 'object') return {};
+
+    // Prune any offset belonging to a removed or non-desktop item
+    const cleaned: Record<string, IconOffset> = {};
+    let mutated = false;
+    for (const [id, offset] of Object.entries(parsed)) {
+      if (
+        ACTIVE_DESKTOP_IDS.has(id) &&
+        offset &&
+        typeof offset.dx === 'number' &&
+        typeof offset.dy === 'number'
+      ) {
+        cleaned[id] = offset;
+      } else {
+        mutated = true;
+      }
+    }
+    if (mutated) {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned));
+    }
+    return cleaned;
   } catch {
     return {};
   }
@@ -392,7 +422,12 @@ export const useDesktopStore = create<DesktopStore>((set, get) => ({
 
   setSelectedIcons: (ids) => set({ selectedIconIds: ids }),
   clearSelection: () => set({ selectedIconIds: [] }),
-  selectAllIcons: () => set({ selectedIconIds: DESKTOP_ITEMS.map((i) => i.id) }),
+  selectAllIcons: () =>
+    set({
+      selectedIconIds: DESKTOP_ITEMS.filter(
+        (i) => (i.desktopVisibility ?? 'all') !== 'finder-only'
+      ).map((i) => i.id),
+    }),
 
   setIconOffset: (itemId, offset) => {
     const next = { ...get().iconOffsets, [itemId]: offset };

@@ -15,19 +15,24 @@ function getThumbDimensions(
 ) {
   const isCompact = mode === 'mobile';
   const isTablet = mode === 'tablet';
-  const baseH = isCompact ? 48 : isTablet ? 52 : 56;
+  const baseH = isCompact ? 50 : isTablet ? 56 : 60;
+  const maxW = isCompact ? 104 : isTablet ? 114 : 126;
 
   if (aspectRatio && Number.isFinite(aspectRatio) && aspectRatio > 0) {
     if (aspectRatio < 0.92) {
       const h = Math.round(baseH * 1.06);
       return { width: Math.round(h * aspectRatio), height: h };
     }
-    return { width: Math.round(baseH * aspectRatio), height: baseH };
+    const idealW = Math.round(baseH * aspectRatio);
+    if (idealW > maxW) {
+      return { width: maxW, height: Math.max(32, Math.round(maxW / aspectRatio)) };
+    }
+    return { width: idealW, height: baseH };
   }
 
   switch (shape) {
     case 'landscape':
-      return { width: Math.round(baseH * 1.78), height: baseH };
+      return { width: Math.min(maxW, Math.round(baseH * 1.78)), height: baseH };
     case 'portrait':
       return { width: Math.round(baseH * 0.78), height: Math.round(baseH * 1.06) };
     case 'square':
@@ -217,19 +222,28 @@ export function DesktopIcon({
         }}
       >
         <div
-          className="relative overflow-hidden transition-transform duration-150 ease-out"
+          className={`relative transition-transform duration-150 ease-out ${
+            item.hasTransparency ? 'overflow-visible' : 'overflow-hidden'
+          }`}
           style={{
             width: `${dims.width}px`,
             height: `${dims.height}px`,
-            borderRadius: '2px',
+            borderRadius: item.hasTransparency ? '0px' : '2px',
             transform: isDragging
               ? 'scale(1.06)'
               : isHovered
                 ? 'scale(1.12)'
                 : 'scale(1)',
-            boxShadow: isDragging
-              ? '0 14px 26px rgba(0, 0, 0, 0.28)'
-              : '0 2px 8px rgba(0, 0, 0, 0.16)',
+            boxShadow: item.hasTransparency
+              ? 'none'
+              : isDragging
+                ? '0 14px 26px rgba(0, 0, 0, 0.28)'
+                : '0 2px 8px rgba(0, 0, 0, 0.16)',
+            filter: item.hasTransparency
+              ? isDragging
+                ? 'drop-shadow(0 10px 16px rgba(0, 0, 0, 0.28))'
+                : 'drop-shadow(0 2px 6px rgba(0, 0, 0, 0.22))'
+              : undefined,
           }}
         >
           <img
@@ -244,7 +258,9 @@ export function DesktopIcon({
                 e.currentTarget.src = item.fallbackThumbnail;
               }
             }}
-            className="block h-full w-full object-cover object-center pointer-events-none"
+            className={`block h-full w-full pointer-events-none ${
+              item.hasTransparency ? 'object-contain' : 'object-cover object-center'
+            }`}
           />
         </div>
       </div>

@@ -42,6 +42,7 @@ export default function App() {
 
   const visibleDesktopItems = DESKTOP_ITEMS.filter((item) => {
     const vis = item.desktopVisibility ?? 'all';
+    if (vis === 'finder-only') return false;
     if (viewportMode === 'desktop') return true;
     if (viewportMode === 'tablet') return vis === 'all' || vis === 'desktop-tablet';
     return vis === 'all';

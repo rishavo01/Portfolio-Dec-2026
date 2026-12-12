@@ -18,16 +18,24 @@ export default function ProjectWindowContent({ itemId }: ProjectWindowContentPro
       {/* Inspector header row */}
       <div className="flex items-center gap-[12px] pb-[10px]">
         <div
-          className="shrink-0 overflow-hidden rounded-[3px] bg-black/5 shadow-sm"
+          className={`shrink-0 overflow-hidden rounded-[3px] flex items-center justify-center ${
+            item.hasTransparency ? 'bg-white px-[6px] shadow-[0_0_0_0.5px_rgba(0,0,0,0.08)]' : 'bg-black/5 shadow-sm'
+          }`}
           style={{
-            width: item.shape === 'landscape' ? '74px' : item.shape === 'portrait' ? '40px' : '48px',
+            width: item.shape === 'landscape' ? '78px' : item.shape === 'portrait' ? '40px' : '48px',
             height: '48px',
           }}
         >
           <img
             src={item.thumbnail}
             alt={item.title}
-            className="h-full w-full object-cover"
+            onError={(e) => {
+              if (item.fallbackThumbnail && e.currentTarget.dataset.fb !== '1') {
+                e.currentTarget.dataset.fb = '1';
+                e.currentTarget.src = item.fallbackThumbnail;
+              }
+            }}
+            className={item.hasTransparency ? 'max-h-[38px] max-w-full object-contain' : 'h-full w-full object-cover'}
           />
         </div>
         <div className="min-w-0">
@@ -146,7 +154,11 @@ export default function ProjectWindowContent({ itemId }: ProjectWindowContentPro
                     alt={preview.alt}
                     loading="lazy"
                     decoding="async"
-                    className="block w-full rounded-[6px] object-cover shadow-[0_1px_4px_rgba(0,0,0,0.1)]"
+                    className={
+                      item.hasTransparency
+                        ? 'block w-full max-h-[200px] rounded-[6px] bg-white p-[24px] object-contain shadow-[0_1px_4px_rgba(0,0,0,0.08)]'
+                        : 'block w-full rounded-[6px] object-cover shadow-[0_1px_4px_rgba(0,0,0,0.1)]'
+                    }
                   />
                   {preview.caption && (
                     <figcaption className="mt-[6px] rounded-[2px] bg-white px-[10px] py-[6px] text-[12px] text-[#6e6e73]">

@@ -24,7 +24,7 @@ export type WindowKind =
 
 export type ThumbnailShape = 'square' | 'landscape' | 'portrait';
 
-export type NotesTabId = 'about' | 'resume' | 'achievements' | 'certificates' | 'interests';
+export type NotesTabId = 'about' | 'resume' | 'achievements' | 'interests';
 
 export type FinderCategory =
   | 'all'
@@ -33,7 +33,7 @@ export type FinderCategory =
   | 'founder'
   | 'personal';
 
-export type DesktopVisibility = 'all' | 'desktop-tablet' | 'desktop-only';
+export type DesktopVisibility = 'all' | 'desktop-tablet' | 'desktop-only' | 'finder-only';
 
 export interface ProjectLink {
   label: string;
@@ -68,6 +68,8 @@ export interface DesktopItem {
   shape: ThumbnailShape;
   /** Exact source aspect ratio (width / height) to preserve original proportions */
   aspectRatio?: number;
+  /** Whether the thumbnail contains transparency (uses drop-shadow instead of box-shadow) */
+  hasTransparency?: boolean;
   /** Percentage positions (0..100) for scattered desktop layout */
   desktopPos: { x: number; y: number };
   tabletPos: { x: number; y: number };

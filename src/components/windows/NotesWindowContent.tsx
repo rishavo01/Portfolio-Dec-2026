@@ -12,7 +12,6 @@ const TAB_ORDER: NotesTabId[] = [
   'about',
   'resume',
   'achievements',
-  'certificates',
   'interests',
 ];
 
