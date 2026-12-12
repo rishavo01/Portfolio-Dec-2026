@@ -293,7 +293,9 @@ export function DesktopIcon({
         >
           <img
             src={item.thumbnail}
-            alt={item.title}
+            alt={`${item.title} — ${item.subtitle}`}
+            width={dims.width}
+            height={dims.height}
             draggable={false}
             loading="eager"
             decoding="async"

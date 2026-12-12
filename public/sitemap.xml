@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://rishavsingh.com.np/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <image:image>
+      <image:loc>https://rishavsingh.com.np/images/og-preview.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://rishavsingh.com.np/images/bg-portfolio.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://rishavsingh.com.np/assets/thumbs/meropharma.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://rishavsingh.com.np/assets/thumbs/inspired-it.webp</image:loc>
+    </image:image>
+  </url>
+</urlset>

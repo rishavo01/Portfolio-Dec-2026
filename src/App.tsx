@@ -24,6 +24,17 @@ export default function App() {
   const closeContextMenu = useDesktopStore((s) => s.closeContextMenu);
   const openItem = useDesktopStore((s) => s.openItem);
   const openSystemWindow = useDesktopStore((s) => s.openSystemWindow);
+  const windows = useDesktopStore((s) => s.windows);
+
+  // Keep browser tab title synchronized with the active window without modifying canonical URL
+  useEffect(() => {
+    const active = windows
+      .filter((w) => !w.isMinimized && w.kind !== 'alert')
+      .sort((a, b) => b.zIndex - a.zIndex)[0];
+    document.title = active
+      ? `${active.title} — Rishav Singh`
+      : 'Rishav Singh — Software Developer & Founder Portfolio';
+  }, [windows]);
 
   const [booted, setBooted] = useState(false);
   const [marquee, setMarquee] = useState<MarqueeBox | null>(null);

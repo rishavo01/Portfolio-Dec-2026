@@ -1,0 +1,23 @@
+# Rishav Singh
+
+> Interactive macOS-style developer portfolio of Rishav Singh — software developer, founder of MeroPharma, co-founder and Project Lead at Inspired IT Services, and aspiring computer engineer based in Kathmandu, Nepal.
+
+Rishav Singh builds full-stack web software and multi-tenant SaaS products using React, TypeScript, JavaScript, Vite, Tailwind CSS, Zustand, Node.js, Express.js, PostgreSQL, Prisma ORM, REST APIs, Socket.IO, Linux, Docker, and Nginx. He is a Class of 2026 NEB Science student at Deerwalk Sifal School (earlier at National Ideal Boarding School), recipient of the Best Coding & Computer Science Student award (Grade 12, 2026), former Software Development Intern at Deerwalk, former President of the Advanced Programming Club, and mentor with 120+ hours teaching web development in rural communities and organizing student hackathons. Direct contact email: contact@rishavsingh.com.np.
+
+## Primary Pages
+
+- [Portfolio Home](https://rishavsingh.com.np/): Interactive macOS desktop workspace hosting 20 applications covering products, system architecture, engineering stack, résumé, achievements, and writing.
+- [Portfolio Markdown Mirror](https://rishavsingh.com.np/index.md): Structured plain-text Markdown summary of Rishav Singh's profile, projects, architecture notes, experience, education, and technology stack.
+
+## Verified Ventures & Software Products
+
+- [MeroPharma Website](https://meropharma.com/): Multi-tenant pharmacy management SaaS founded and developed by Rishav Singh for billing, POS, batch and expiry tracking, supplier purchases, analytics, and multi-store operations.
+- [MeroPharma Application](https://app.meropharma.com/): Live web application for MeroPharma pharmacy workspaces.
+- [Inspired IT Services](https://inspireditservices.com/): Technology services company co-founded by Rishav Singh (Project Lead) delivering website development, custom software, business IT solutions, and digital transformation.
+- [Portfolio Source Code](https://github.com/rishavo01/Portfolio-Dec-2026): Open-source React, TypeScript, Vite, Tailwind CSS, Motion, GSAP, and Zustand desktop portfolio licensed under MIT.
+
+## Verified Profiles & Contact
+
+- [GitHub (@rishavo01)](https://github.com/rishavo01): Public repositories and software projects.
+- [LinkedIn — Rishav Singh](https://www.linkedin.com/in/rishav-singh-521538369/): Professional background and experience.
+- [X / Twitter (@Rishav60999)](https://x.com/Rishav60999): Public technical updates.

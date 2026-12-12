@@ -1,0 +1,49 @@
+# robots.txt for https://rishavsingh.com.np/
+# Deliberate access policy separating traditional search, AI search citability,
+# and user-triggered agent browsing.
+
+# Traditional Search Engines
+User-agent: Googlebot
+Allow: /
+Content-Signal: search=yes, ai-input=yes
+
+User-agent: Bingbot
+Allow: /
+Content-Signal: search=yes, ai-input=yes
+
+User-agent: Applebot
+Allow: /
+Content-Signal: search=yes, ai-input=yes
+
+# AI Search & Citation Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+Content-Signal: search=yes, ai-input=yes
+
+User-agent: Claude-SearchBot
+Allow: /
+Content-Signal: search=yes, ai-input=yes
+
+User-agent: PerplexityBot
+Allow: /
+Content-Signal: search=yes, ai-input=yes
+
+# User-Triggered AI Browsing Agents
+User-agent: ChatGPT-User
+Allow: /
+Content-Signal: search=yes, ai-input=yes
+
+User-agent: Claude-User
+Allow: /
+Content-Signal: search=yes, ai-input=yes
+
+User-agent: Perplexity-User
+Allow: /
+Content-Signal: search=yes, ai-input=yes
+
+# Default Rule
+User-agent: *
+Allow: /
+Content-Signal: search=yes, ai-input=yes
+
+Sitemap: https://rishavsingh.com.np/sitemap.xml
