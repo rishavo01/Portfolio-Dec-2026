@@ -19,7 +19,7 @@ export const PROFILE = {
   socials: {
     github: 'https://github.com/rishavo01',
     linkedin: 'https://www.linkedin.com/in/rishav-singh-521538369/',
-    instagram: 'https://instagram.com/your-username',
+    instagram: 'https://instagram.com/rishav690999',
     x: 'https://x.com/Rishav60999',
     mail: 'mailto:contact@rishavsingh.com.np',
   },

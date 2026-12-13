@@ -189,6 +189,7 @@ Contributions, bug fixes, performance improvements, and creative enhancements ar
 - GitHub: [@rishavo01](https://github.com/rishavo01)
 - LinkedIn: [Rishav Singh](https://www.linkedin.com/in/rishav-singh-521538369/)
 - X / Twitter: [@Rishav60999](https://x.com/Rishav60999)
+- Instagram: [@rishav690999](https://instagram.com/rishav690999)
 - Email: [contact@rishavsingh.com.np](mailto:contact@rishavsingh.com.np)
 
 ---

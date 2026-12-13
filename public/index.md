@@ -5,7 +5,8 @@
 **Website:** https://rishavsingh.com.np/  
 **GitHub:** https://github.com/rishavo01  
 **LinkedIn:** https://www.linkedin.com/in/rishav-singh-521538369/  
-**X:** https://x.com/Rishav60999
+**X:** https://x.com/Rishav60999  
+**Instagram:** https://instagram.com/rishav690999
 
 ## Overview
 

@@ -20,7 +20,7 @@ export default function ContactWindowContent() {
     { label: 'GitHub', value: 'github.com/rishavo01', href: PROFILE.socials.github },
     { label: 'LinkedIn', value: 'linkedin.com/in/rishav-singh-521538369', href: PROFILE.socials.linkedin },
     { label: 'X / Twitter', value: '@Rishav60999', href: PROFILE.socials.x },
-    { label: 'Instagram', value: '@your-username', href: PROFILE.socials.instagram },
+    { label: 'Instagram', value: '@rishav690999', href: PROFILE.socials.instagram },
   ];
 
   return (
